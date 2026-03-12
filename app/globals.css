@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-satoshi: var(--font-display), system-ui, sans-serif;
+  --font-general: var(--font-body), system-ui, sans-serif;
+  --font-jetbrains: var(--font-mono), monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { overflow-x: hidden; line-height: 1.55; transition: background 0.6s ease, color 0.6s ease; }
+::selection { background: rgba(0,240,255,0.2); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid #00f0ff;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translateY(-140%);
+  z-index: 10000;
+  padding: 10px 14px;
+  border-radius: 0 0 8px 0;
+  background: #00f0ff;
+  color: #04040b;
+  font: 700 12px/1 var(--font-jetbrains);
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #04040b; }
+::-webkit-scrollbar-thumb { background: rgba(0,240,255,0.12); border-radius: 10px; }
+
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* === ANIMATIONS === */
+@keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.4; transform:scale(1.8); } }
+@keyframes scanDown { 0% { top:-2px; } 100% { top:100%; } }
+@keyframes scrollLine { 0% { transform:translateY(-100%); } 50% { transform:translateY(0); } 100% { transform:translateY(100%); } }
+@keyframes marquee { 0% { transform:translateX(0); } 100% { transform:translateX(-33.333%); } }
+@keyframes rippleExpand { 0% { width:4px; height:4px; opacity:0.6; } 100% { width:300px; height:300px; opacity:0; } }
+@keyframes loaderPulse { 0% { transform:scale(1); box-shadow:0 0 60px rgba(0,240,255,0.4); } 100% { transform:scale(1.05); box-shadow:0 0 80px rgba(0,240,255,0.6); } }
+@keyframes loaderFadeIn { 0% { opacity:0; transform:translateY(8px); } 100% { opacity:1; transform:translateY(0); } }
+@keyframes loaderBar { 0% { transform:scaleX(0); } 100% { transform:scaleX(1); } }
+@keyframes shimmer { 0% { background-position:-200% 0; } 100% { background-position:200% 0; } }
+@keyframes liquidMorph { 0% { width:0; height:0; } 100% { width:300vmax; height:300vmax; } }
+@keyframes logoSpin { 0% { transform:rotateY(0); } 100% { transform:rotateY(360deg); } }
+@keyframes termDots { 0% { content:"."; } 33% { content:".."; } 66% { content:"..."; } }
+
+.marquee-track { animation: marquee 28s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+
+.shimmer-border { position: relative; border: 1px solid rgba(0,240,255,0.15); }
+.shimmer-border::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit;
+  background: linear-gradient(90deg, transparent, rgba(0,240,255,0.15), transparent);
+  background-size: 200% 100%; animation: shimmer 3s linear infinite;
+  pointer-events: none;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude; -webkit-mask-composite: xor; padding: 1px;
+}
+
+.logo-el:hover { animation: logoSpin 0.6s cubic-bezier(0.16,1,0.3,1); }
+.terminal-dots::after { content: "..."; animation: termDots 1.5s step-end infinite; }
+
+@media (max-width:767px) {
+  .nav-lnk { display: none !important; }
+  section { padding-left: 20px !important; padding-right: 20px !important; }
+}
+@media (max-width:560px) { .nav-cta { display: none !important; } }
+@media (max-width:1100px) { .side-nav-label { display: none !important; } }
+@media (max-width:900px) { .side-nav-wrap { display: none !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html { scroll-behavior: auto !important; }
+}
