@@ -1,143 +1,85 @@
 "use client";
 
-import { useState } from "react";
-import { useInView } from "@/lib/hooks";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { clsx } from "clsx";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { useInView } from "@/lib/hooks";
 
-const testimonials = [
+const studies = [
   {
-    quote:
-      "Spectra's agentic platform reduced our predictive maintenance costs by 34% within the first quarter. The ROI was undeniable.",
-    author: "Sarah Chen",
-    role: "VP of Operations",
+    industry: "Energy",
     company: "Global Energy Corp",
-    metric: "34%",
-    metricLabel: "cost reduction",
+    result: "34% lower maintenance cost",
+    body: "Spectra ingested 8.2 million sensor readings per day across 47 offshore assets and shifted field teams from reactive work to prioritized action queues.",
+    metrics: ["$12.4M annual savings", "14-day failure warning", "2.1% false positive rate"],
+    color: "#ff9f57",
   },
   {
-    quote:
-      "We went from concept to production ML pipeline in 6 weeks instead of 6 months. The platform's AutoML and feature store are game-changers.",
-    author: "Marcus Johansson",
-    role: "Chief Data Officer",
+    industry: "Manufacturing",
     company: "Nordic Manufacturing Group",
-    metric: "6 wks",
-    metricLabel: "to production",
+    result: "6 weeks from concept to production",
+    body: "The team replaced fragmented pilots with one governed ML and agentic workflow stack spanning demand, quality, and maintenance operations.",
+    metrics: ["26x faster release cycle", "+8.3% plant throughput", "14 factories connected"],
+    color: "#52e3ff",
   },
   {
-    quote:
-      "The generative AI suite caught $2.1M in potential fraud that our legacy system missed entirely. Hallucination detection gives us confidence.",
-    author: "Priya Kapoor",
-    role: "Head of Risk",
+    industry: "Financial Services",
     company: "Pacific Financial Holdings",
-    metric: "$2.1M",
-    metricLabel: "fraud prevented",
+    result: "$2.1M fraud exposure prevented",
+    body: "A grounded reasoning workflow triaged suspicious transactions, summarized evidence, and routed only high-confidence cases to human investigators.",
+    metrics: ["96.7% precision", "62% analyst time saved", "Real-time case generation"],
+    color: "#7b61ff",
   },
 ];
 
 export default function Customers() {
-  const [active, setActive] = useState(0);
   const { ref, inView } = useInView();
 
-  const next = () => setActive((a) => (a + 1) % testimonials.length);
-  const prev = () =>
-    setActive((a) => (a - 1 + testimonials.length) % testimonials.length);
-
-  const t = testimonials[active];
-
   return (
-    <section
-      id="customers"
-      ref={ref}
-      className="relative z-10 py-24 md:py-32 section-padding"
-    >
-      <div className="max-w-[1000px] mx-auto">
-        <div
-          className={clsx(
-            "text-center mb-16 transition-all duration-700",
-            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-          )}
-        >
-          <p className="text-[11px] font-display font-semibold tracking-[0.2em] uppercase text-cyan-electric mb-4">
-            Customers
-          </p>
-          <h2 className="font-display font-black text-[36px] md:text-[52px] tracking-[-0.035em] leading-[1.05] text-white">
-            Real impact, real results
-          </h2>
+    <section id="customers" ref={ref} className="section-padding relative z-10 py-24 md:py-32">
+      <div className="section-shell">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="section-eyebrow">Case studies</p>
+            <h2 className="section-title mt-4 max-w-[12ch]">Measured results in real operations.</h2>
+          </div>
+          <Link href="/case-studies" className="button-secondary w-fit">
+            Read all case studies
+            <ArrowRight size={15} />
+          </Link>
         </div>
 
-        <div
-          className={clsx(
-            "glass-card rounded-3xl p-8 md:p-14 relative transition-all duration-700 delay-200",
-            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-          )}
-        >
-          {/* Ambient */}
-          <div className="absolute top-0 right-0 w-[250px] h-[250px] bg-radial-glow rounded-full pointer-events-none opacity-40" />
-
-          <div className="relative z-10 flex flex-col md:flex-row gap-10 md:gap-16 items-start">
-            {/* Metric */}
-            <div className="flex-shrink-0 text-center md:text-left">
-              <div className="font-display font-black text-[56px] md:text-[72px] leading-none tracking-[-0.04em] text-gradient-cyan">
-                {t.metric}
+        <div className="mt-10 grid gap-5 xl:grid-cols-3">
+          {studies.map((study, index) => (
+            <article
+              key={study.company}
+              className={clsx(
+                "glass-card glass-card-hover rounded-[30px] p-7 transition-all duration-700",
+                inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+              )}
+              style={{ transitionDelay: `${80 + index * 70}ms` }}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className="rounded-full px-3 py-1 text-[11px] font-display font-bold uppercase tracking-[0.18em]" style={{ backgroundColor: `${study.color}14`, color: study.color }}>
+                  {study.industry}
+                </span>
+                <span className="text-[12px] text-slate-ghost">{study.company}</span>
               </div>
-              <p className="text-[13px] text-slate-ghost mt-2 font-display">
-                {t.metricLabel}
-              </p>
-            </div>
 
-            {/* Quote */}
-            <div className="flex-1">
-              <Quote
-                size={28}
-                className="text-cyan-electric/20 mb-4"
-                strokeWidth={1.5}
-              />
-              <blockquote className="text-[18px] md:text-[20px] leading-[1.7] text-white/85 font-body mb-8">
-                &ldquo;{t.quote}&rdquo;
-              </blockquote>
-              <div>
-                <p className="font-display font-semibold text-[15px] text-white">
-                  {t.author}
-                </p>
-                <p className="text-[13px] text-slate-ghost mt-0.5">
-                  {t.role}, {t.company}
-                </p>
+              <h3 className="mt-5 font-display text-[30px] font-black leading-[1.04] tracking-[-0.04em] text-white">
+                {study.result}
+              </h3>
+              <p className="mt-4 text-[15px] leading-8 text-slate-mist">{study.body}</p>
+
+              <div className="mt-6 space-y-3">
+                {study.metrics.map((metric) => (
+                  <div key={metric} className="rounded-[18px] border border-white/[0.06] bg-white/[0.02] px-4 py-3 text-[13px] text-white/78">
+                    {metric}
+                  </div>
+                ))}
               </div>
-            </div>
-          </div>
-
-          {/* Navigation */}
-          <div className="flex items-center justify-between mt-10 pt-6 border-t border-white/[0.04]">
-            <div className="flex gap-2">
-              {testimonials.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setActive(i)}
-                  className={clsx(
-                    "h-1.5 rounded-full transition-all duration-300",
-                    active === i
-                      ? "w-8 bg-cyan-electric"
-                      : "w-4 bg-white/10 hover:bg-white/20"
-                  )}
-                />
-              ))}
-            </div>
-            <div className="flex gap-2">
-              <button
-                onClick={prev}
-                className="w-10 h-10 rounded-xl border border-white/[0.06] flex items-center justify-center text-slate-ghost hover:text-white hover:bg-white/[0.04] transition-all"
-              >
-                <ChevronLeft size={16} />
-              </button>
-              <button
-                onClick={next}
-                className="w-10 h-10 rounded-xl border border-white/[0.06] flex items-center justify-center text-slate-ghost hover:text-white hover:bg-white/[0.04] transition-all"
-              >
-                <ChevronRight size={16} />
-              </button>
-            </div>
-          </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

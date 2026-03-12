@@ -1,33 +1,143 @@
-"use client";
-import SubPageShell from "@/components/SubPageShell";
 import Link from "next/link";
+import { Check, ShieldCheck } from "lucide-react";
+import SubPageShell from "@/components/SubPageShell";
 
-const C={cyan:"#00f0ff",purple:"#7b61ff",muted:"#a0a0c0",ghost:"#6a6a8e",border:"rgba(255,255,255,0.04)"};
-const F={d:"'Satoshi',system-ui,sans-serif",b:"'General Sans',system-ui,sans-serif"};
-
-const plans=[
-  {name:"Explorer",price:"Free",period:"",desc:"For teams evaluating AI.",color:"#a0a0c0",features:["1,000 predictions/mo","1 agent","Community support","Basic analytics","Single user"],cta:"Start Free",pop:false},
-  {name:"Professional",price:"$2,499",period:"/mo",desc:"Production AI at scale.",color:C.cyan,features:["500K predictions/mo","25 agents","Dedicated support","Advanced dashboards","20 users","Custom fine-tuning","RAG builder","SSO & audit logs"],cta:"Start Trial",pop:true},
-  {name:"Enterprise",price:"Custom",period:"",desc:"Complex AI + compliance.",color:C.purple,features:["Unlimited predictions","Unlimited agents","24/7 support","99.99% SLA","Unlimited users","Private hosting","On-premise","HIPAA/SOC2"],cta:"Contact Sales",pop:false},
+const plans = [
+  {
+    name: "Pilot",
+    price: "$2,500",
+    period: "/month",
+    summary: "For teams validating one governed workflow in production.",
+    cta: "Start a pilot",
+    highlight: false,
+    features: [
+      "Up to 3 production workflows",
+      "250k inferences per month",
+      "5 agent workspaces",
+      "Architecture review",
+      "Email support",
+    ],
+  },
+  {
+    name: "Scale",
+    price: "$9,000",
+    period: "/month",
+    summary: "For business units moving multiple workflows onto one platform.",
+    cta: "Talk to sales",
+    highlight: true,
+    features: [
+      "Unlimited internal users",
+      "Multi-agent orchestration",
+      "RAG and predictive pipelines",
+      "SSO and audit logs",
+      "Priority support",
+      "Deployment advisory",
+    ],
+  },
+  {
+    name: "Enterprise",
+    price: "Custom",
+    period: "",
+    summary: "For regulated environments and multi-region deployments.",
+    cta: "Design my rollout",
+    highlight: false,
+    features: [
+      "Private or on-prem deployment",
+      "Dedicated VPC and data residency",
+      "Advanced policy enforcement",
+      "Custom SLA and support model",
+      "Security review package",
+    ],
+  },
 ];
 
-export default function PricingPage(){return(<SubPageShell>
-  <section style={{padding:"0 clamp(24px,5vw,96px) 100px",maxWidth:1200,margin:"0 auto"}}>
-    <div style={{textAlign:"center",marginBottom:64}}>
-      <p style={{fontSize:11,fontWeight:600,letterSpacing:"0.2em",textTransform:"uppercase",color:C.cyan,marginBottom:16,fontFamily:F.d}}>Pricing</p>
-      <h1 style={{fontSize:"clamp(36px,5vw,56px)",fontWeight:900,letterSpacing:"-0.04em",color:"#fff",fontFamily:F.d,marginBottom:20}}>Scale AI with confidence</h1>
-      <p style={{fontSize:17,color:C.muted,maxWidth:500,margin:"0 auto",fontFamily:F.b}}>Transparent pricing for every stage.</p></div>
-    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:20}}>
-      {plans.map(p=>(<div key={p.name} style={{background:"rgba(8,8,26,0.55)",backdropFilter:"blur(24px)",borderRadius:24,padding:32,border:"1px solid "+(p.pop?p.color+"20":C.border),position:"relative",transition:"transform 0.3s"}}>
-        {p.pop&&<div style={{position:"absolute",top:0,left:0,right:0,height:2,background:"linear-gradient(90deg,transparent,"+p.color+",transparent)"}}/>}
-        <span style={{fontSize:11,fontWeight:700,letterSpacing:"0.12em",textTransform:"uppercase",color:p.color,fontFamily:F.d}}>{p.name}</span>
-        <div style={{marginTop:12,display:"flex",alignItems:"baseline",gap:4}}>
-          <span style={{fontSize:44,fontWeight:900,color:"#fff",fontFamily:F.d}}>{p.price}</span>
-          {p.period&&<span style={{fontSize:15,color:C.ghost}}>{p.period}</span>}</div>
-        <p style={{fontSize:14,color:C.ghost,margin:"12px 0 24px",fontFamily:F.b}}>{p.desc}</p>
-        <Link href="#" style={{display:"block",textAlign:"center",padding:"14px 0",borderRadius:12,fontSize:14,fontWeight:700,fontFamily:F.d,textDecoration:"none",marginBottom:28,
-          ...(p.pop?{background:"linear-gradient(135deg,"+C.cyan+",#5bf0ff)",color:"#04040b"}:{border:"1px solid "+C.border,color:"#fff"})}}>{p.cta}</Link>
-        <div style={{display:"flex",flexDirection:"column",gap:10}}>
-          {p.features.map((ft,i)=>(<div key={i} style={{display:"flex",alignItems:"center",gap:10}}>
-            <span style={{width:4,height:4,borderRadius:"50%",background:p.color,flexShrink:0}}/><span style={{fontSize:13,color:C.muted}}>{ft}</span></div>))}</div>
-      </div>))}</div></section></SubPageShell>)}
+const faq = [
+  "Can we start with one business unit and expand later?",
+  "Do you support private cloud or on-prem deployment?",
+  "How do you handle model governance and approvals?",
+  "What integrations are available out of the box?",
+];
+
+export default function PricingPage() {
+  return (
+    <SubPageShell>
+      <section className="section-padding pb-24 md:pb-32">
+        <div className="section-shell">
+          <div className="max-w-[800px]">
+            <p className="section-eyebrow">Pricing</p>
+            <h1 className="section-title mt-4 max-w-[12ch]">Commercials built for staged enterprise adoption.</h1>
+            <p className="section-copy mt-5 max-w-[44rem]">
+              Start with a pilot tied to one measurable workflow, then expand into shared agentic, generative, and predictive capabilities as the business proves value.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-5 xl:grid-cols-3">
+            {plans.map((plan) => (
+              <article
+                key={plan.name}
+                className={`glass-card rounded-[30px] p-7 ${plan.highlight ? "surface-outline border-cyan-electric/20" : ""}`}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="font-display text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-electric">
+                      {plan.name}
+                    </p>
+                    <h2 className="mt-3 font-display text-[42px] font-black tracking-[-0.05em] text-white">
+                      {plan.price}
+                      <span className="ml-1 text-[16px] font-semibold text-slate-mist">{plan.period}</span>
+                    </h2>
+                  </div>
+                  {plan.highlight && (
+                    <span className="rounded-full bg-cyan-electric/12 px-3 py-1 text-[11px] font-display font-bold uppercase tracking-[0.16em] text-cyan-electric">
+                      Most common
+                    </span>
+                  )}
+                </div>
+
+                <p className="mt-5 text-[15px] leading-8 text-slate-mist">{plan.summary}</p>
+                <Link href="/#demo" className={`mt-7 inline-flex w-full items-center justify-center rounded-full px-5 py-3.5 font-display text-[14px] font-bold ${plan.highlight ? "button-primary" : "button-secondary"}`}>
+                  {plan.cta}
+                </Link>
+
+                <div className="mt-7 space-y-3">
+                  {plan.features.map((feature) => (
+                    <div key={feature} className="flex gap-3 rounded-[18px] border border-white/[0.06] bg-white/[0.02] px-4 py-3 text-[14px] text-slate-mist">
+                      <Check size={16} className="mt-0.5 shrink-0 text-cyan-electric" />
+                      {feature}
+                    </div>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="glass-card mt-12 grid gap-6 rounded-[30px] p-7 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+            <div>
+              <p className="section-eyebrow">Included in every plan</p>
+              <h2 className="mt-4 font-display text-[32px] font-black tracking-[-0.04em] text-white">
+                Security, governance, and rollout support are not add-ons.
+              </h2>
+              <div className="mt-6 grid gap-3 md:grid-cols-2">
+                {faq.map((item) => (
+                  <div key={item} className="rounded-[18px] border border-white/[0.06] bg-white/[0.02] px-4 py-4 text-[14px] text-slate-mist">
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="rounded-[24px] border border-white/[0.06] bg-[#071222] p-6">
+              <ShieldCheck className="text-cyan-electric" size={24} />
+              <h3 className="mt-4 font-display text-[24px] font-black tracking-[-0.03em] text-white">Need procurement support?</h3>
+              <p className="mt-3 text-[14px] leading-7 text-slate-mist">
+                We can provide security documentation, architecture diagrams, and scope assumptions before your first stakeholder review.
+              </p>
+              <Link href="/#demo" className="button-secondary mt-6 w-full">
+                Request a briefing
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </SubPageShell>
+  );
+}

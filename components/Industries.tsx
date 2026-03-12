@@ -1,52 +1,52 @@
 "use client";
 
-import { useInView } from "@/lib/hooks";
+import Image from "next/image";
 import { clsx } from "clsx";
-import {
-  Factory,
-  Zap,
-  Landmark,
-  Shield,
-  Heart,
-  Radio,
-} from "lucide-react";
+import { Factory, HeartPulse, Landmark, RadioTower, Shield, Zap } from "lucide-react";
+import { useInView } from "@/lib/hooks";
 
 const industries = [
   {
     icon: Factory,
     name: "Manufacturing",
-    desc: "Predictive maintenance, yield optimization, and digital twins for smart factory operations.",
-    color: "#00f0ff",
+    summary: "Predictive maintenance, yield optimization, and digital twins across plants.",
+    metric: "+8.3% throughput",
+    color: "#52e3ff",
   },
   {
     icon: Zap,
-    name: "Energy & Utilities",
-    desc: "Grid optimization, demand forecasting, and ESG monitoring for sustainable energy.",
-    color: "#ff8f3a",
+    name: "Energy",
+    summary: "Grid forecasting, outage prevention, emissions intelligence, and field operations.",
+    metric: "14-day lead alerts",
+    color: "#ff9f57",
   },
   {
     icon: Landmark,
-    name: "Financial Services",
-    desc: "Fraud detection, AML compliance, credit risk modeling, and smart lending platforms.",
+    name: "Finance",
+    summary: "Fraud detection, AML triage, document review, and portfolio risk scoring.",
+    metric: "$2.1M prevented",
     color: "#7b61ff",
   },
   {
     icon: Shield,
-    name: "Defense & Intel",
-    desc: "Decision advantage, contested logistics, and multi-INT fusion for mission readiness.",
-    color: "#ff2d7b",
+    name: "Defense",
+    summary: "Mission planning, logistics readiness, and contested environment decision support.",
+    metric: "94.2% confidence",
+    color: "#ff4c96",
   },
   {
-    icon: Heart,
+    icon: HeartPulse,
     name: "Healthcare",
-    desc: "Clinical decision support, drug discovery acceleration, and patient flow optimization.",
+    summary: "Clinical support, discovery workflows, and operational capacity optimization.",
+    metric: "31% faster review",
     color: "#00d4e6",
   },
   {
-    icon: Radio,
-    name: "Telecommunications",
-    desc: "Network optimization, churn prediction, and 5G infrastructure planning with AI.",
-    color: "#ff5c9a",
+    icon: RadioTower,
+    name: "Telecom",
+    summary: "Network anomaly detection, churn prediction, and capacity planning with live telemetry.",
+    metric: "18% fewer outages",
+    color: "#ff6ca8",
   },
 ];
 
@@ -54,59 +54,59 @@ export default function Industries() {
   const { ref, inView } = useInView();
 
   return (
-    <section
-      id="industries"
-      ref={ref}
-      className="relative z-10 py-24 md:py-32 section-padding"
-    >
-      <div className="max-w-[1200px] mx-auto">
+    <section id="industries" ref={ref} className="section-padding relative z-10 py-24 md:py-32">
+      <div className="section-shell grid gap-10 xl:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] xl:items-start">
         <div
           className={clsx(
-            "text-center mb-16 transition-all duration-700",
-            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+            "transition-all duration-700",
+            inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
           )}
         >
-          <p className="text-[11px] font-display font-semibold tracking-[0.2em] uppercase text-cyan-electric mb-4">
-            Industries
+          <p className="section-eyebrow">Industries</p>
+          <h2 className="section-title mt-4 max-w-[10ch]">Purpose-built for critical sectors.</h2>
+          <p className="section-copy mt-5 max-w-[34rem]">
+            The platform ships with data connectors, reasoning patterns, and operating playbooks tailored to complex industries where accuracy, governance, and uptime matter.
           </p>
-          <h2 className="font-display font-black text-[36px] md:text-[52px] tracking-[-0.035em] leading-[1.05] text-white">
-            AI for every vertical
-          </h2>
+
+          <div className="surface-outline glass-card mt-8 overflow-hidden rounded-[32px] p-4">
+            <Image
+              src="/images/industry-network-pro.svg"
+              alt="Industry network and data flow visual"
+              width={1400}
+              height={1000}
+              className="h-auto w-full rounded-[24px]"
+            />
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {industries.map((ind, i) => {
-            const Icon = ind.icon;
+        <div className="grid gap-4 sm:grid-cols-2">
+          {industries.map((industry, index) => {
+            const Icon = industry.icon;
             return (
               <div
-                key={i}
+                key={industry.name}
                 className={clsx(
-                  "glass-card glass-card-hover rounded-2xl p-8 cursor-pointer group transition-all duration-500",
-                  inView
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-6"
+                  "glass-card glass-card-hover rounded-[28px] p-6 transition-all duration-700",
+                  inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
                 )}
-                style={{ transitionDelay: `${150 + i * 80}ms` }}
+                style={{ transitionDelay: `${80 + index * 70}ms` }}
               >
-                <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110"
-                  style={{ backgroundColor: `${ind.color}10` }}
-                >
-                  <Icon size={22} style={{ color: ind.color }} />
+                <div className="flex items-start justify-between gap-4">
+                  <div
+                    className="flex h-12 w-12 items-center justify-center rounded-2xl"
+                    style={{ backgroundColor: `${industry.color}18` }}
+                  >
+                    <Icon size={21} style={{ color: industry.color }} />
+                  </div>
+                  <div className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-[11px] font-display font-semibold uppercase tracking-[0.16em] text-white/70">
+                    {industry.metric}
+                  </div>
                 </div>
-                <h3 className="font-display font-bold text-[18px] text-white mb-3 tracking-tight">
-                  {ind.name}
+
+                <h3 className="mt-5 font-display text-[22px] font-black tracking-[-0.03em] text-white">
+                  {industry.name}
                 </h3>
-                <p className="text-[14px] text-slate-mist leading-relaxed">
-                  {ind.desc}
-                </p>
-                <div className="mt-5 flex items-center gap-1.5 text-[12px] font-display font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{ color: ind.color }}>
-                  Learn more
-                  <span className="group-hover:translate-x-1 transition-transform">
-                    →
-                  </span>
-                </div>
+                <p className="mt-3 text-[14px] leading-7 text-slate-mist">{industry.summary}</p>
               </div>
             );
           })}

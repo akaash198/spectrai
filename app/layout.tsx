@@ -26,27 +26,45 @@ const monoFont = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://spectra.ai"),
   title: {
-    default: "SPECTRA AI - Enterprise Intelligence Platform",
-    template: "%s | SPECTRA AI",
+    default: "Spectra AI | Enterprise AI Operating System",
+    template: "%s | Spectra AI",
   },
-  description: "Unifying agentic reasoning, generative models, and predictive ML into one platform.",
-  applicationName: "SPECTRA AI",
-  keywords: ["enterprise AI", "agentic AI", "predictive ML", "generative AI", "automation"],
-  authors: [{ name: "SPECTRA AI" }],
-  creator: "SPECTRA AI",
-  publisher: "SPECTRA AI",
+  description:
+    "Spectra unifies agentic reasoning, generative intelligence, predictive analytics, and governed automation for enterprise operations.",
+  applicationName: "Spectra AI",
+  keywords: [
+    "enterprise AI",
+    "agentic AI",
+    "predictive analytics",
+    "governed automation",
+    "enterprise copilots",
+  ],
+  authors: [{ name: "Spectra AI" }],
+  creator: "Spectra AI",
+  publisher: "Spectra AI",
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     url: "https://spectra.ai",
-    siteName: "SPECTRA AI",
-    title: "SPECTRA AI - Enterprise Intelligence Platform",
-    description: "Unifying agentic reasoning, generative models, and predictive ML into one platform.",
+    siteName: "Spectra AI",
+    title: "Spectra AI | Enterprise AI Operating System",
+    description:
+      "Operational AI for critical workflows: agents, generation, prediction, and action on one governed platform.",
+    images: [
+      {
+        url: "/images/hero-dashboard.svg",
+        width: 1600,
+        height: 1200,
+        alt: "Spectra AI command center",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SPECTRA AI - Enterprise Intelligence Platform",
-    description: "Unifying agentic reasoning, generative models, and predictive ML into one platform.",
+    title: "Spectra AI | Enterprise AI Operating System",
+    description:
+      "Operational AI for critical workflows: agents, generation, prediction, and action on one governed platform.",
+    images: ["/images/hero-dashboard.svg"],
   },
 };
 

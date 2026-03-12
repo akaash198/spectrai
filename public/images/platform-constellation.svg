@@ -1,0 +1,42 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 1200" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="2200" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07111F"/>
+      <stop offset="1" stop-color="#0E122D"/>
+    </linearGradient>
+    <linearGradient id="grid" x1="0" y1="0" x2="2200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00E5FF" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#7B61FF" stop-opacity="0.08"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(470 380) rotate(24) scale(500 360)">
+      <stop stop-color="#00E5FF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#00E5FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1700 760) rotate(-18) scale(570 410)">
+      <stop stop-color="#FF2D7B" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#FF2D7B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="2200" height="1200" fill="url(#bg)"/>
+  <rect width="2200" height="1200" fill="url(#g1)"/>
+  <rect width="2200" height="1200" fill="url(#g2)"/>
+
+  <g stroke="url(#grid)" stroke-width="1">
+    <path d="M0 120H2200"/><path d="M0 240H2200"/><path d="M0 360H2200"/><path d="M0 480H2200"/><path d="M0 600H2200"/><path d="M0 720H2200"/><path d="M0 840H2200"/><path d="M0 960H2200"/><path d="M0 1080H2200"/>
+    <path d="M160 0V1200"/><path d="M320 0V1200"/><path d="M480 0V1200"/><path d="M640 0V1200"/><path d="M800 0V1200"/><path d="M960 0V1200"/><path d="M1120 0V1200"/><path d="M1280 0V1200"/><path d="M1440 0V1200"/><path d="M1600 0V1200"/><path d="M1760 0V1200"/><path d="M1920 0V1200"/><path d="M2080 0V1200"/>
+  </g>
+
+  <g stroke="#70EEFF" stroke-opacity="0.3" fill="none">
+    <path d="M280 870L530 510L870 470L1170 650L1330 960L980 1080L620 1040Z"/>
+    <path d="M1150 290L1490 190L1780 330L1920 580L1770 890L1450 990L1180 820L1050 560Z"/>
+    <path d="M530 510L1050 560L1170 650"/>
+    <path d="M870 470L1450 990"/>
+    <path d="M1490 190L1330 960"/>
+  </g>
+
+  <g fill="#9BF9FF" opacity="0.9">
+    <circle cx="280" cy="870" r="3"/><circle cx="530" cy="510" r="3"/><circle cx="870" cy="470" r="3"/><circle cx="1170" cy="650" r="3"/><circle cx="1330" cy="960" r="3"/><circle cx="980" cy="1080" r="3"/><circle cx="620" cy="1040" r="3"/>
+    <circle cx="1150" cy="290" r="3"/><circle cx="1490" cy="190" r="3"/><circle cx="1780" cy="330" r="3"/><circle cx="1920" cy="580" r="3"/><circle cx="1770" cy="890" r="3"/><circle cx="1450" cy="990" r="3"/><circle cx="1180" cy="820" r="3"/><circle cx="1050" cy="560" r="3"/>
+  </g>
+</svg>

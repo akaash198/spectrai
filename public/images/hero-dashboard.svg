@@ -1,0 +1,62 @@
+<svg width="1600" height="1200" viewBox="0 0 1600 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="1200" rx="40" fill="#06101F"/>
+  <rect x="40" y="40" width="1520" height="1120" rx="32" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+  <circle cx="1220" cy="210" r="220" fill="url(#g1)" fill-opacity="0.55"/>
+  <circle cx="270" cy="950" r="260" fill="url(#g2)" fill-opacity="0.45"/>
+  <rect x="120" y="130" width="520" height="300" rx="28" fill="#09172E" stroke="rgba(255,255,255,0.08)"/>
+  <rect x="120" y="470" width="840" height="500" rx="28" fill="#081426" stroke="rgba(255,255,255,0.08)"/>
+  <rect x="1000" y="470" width="480" height="500" rx="28" fill="#09172E" stroke="rgba(255,255,255,0.08)"/>
+  <rect x="700" y="130" width="780" height="280" rx="28" fill="#09172E" stroke="rgba(255,255,255,0.08)"/>
+  <g opacity="0.75">
+    <path d="M176 355C232 270 334 232 415 244C496 256 560 308 602 354" stroke="#5BE7FF" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="176" cy="355" r="10" fill="#5BE7FF"/>
+    <circle cx="415" cy="244" r="10" fill="#5BE7FF"/>
+    <circle cx="602" cy="354" r="10" fill="#7B61FF"/>
+    <circle cx="512" cy="286" r="7" fill="#FF4C96"/>
+  </g>
+  <g opacity="0.8">
+    <rect x="760" y="188" width="288" height="18" rx="9" fill="#203252"/>
+    <rect x="760" y="234" width="420" height="18" rx="9" fill="#173B4A"/>
+    <rect x="760" y="282" width="360" height="18" rx="9" fill="#203252"/>
+    <rect x="760" y="332" width="500" height="16" rx="8" fill="#132B4A"/>
+    <rect x="1276" y="184" width="128" height="128" rx="24" fill="#0B1E37"/>
+    <path d="M1304 280L1330 226L1364 255L1390 214" stroke="#52E3FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g>
+    <rect x="168" y="548" width="748" height="64" rx="20" fill="#0B1B33"/>
+    <rect x="168" y="640" width="748" height="64" rx="20" fill="#0B1B33"/>
+    <rect x="168" y="732" width="748" height="64" rx="20" fill="#0B1B33"/>
+    <rect x="168" y="824" width="360" height="84" rx="24" fill="#0D223D"/>
+    <rect x="556" y="824" width="360" height="84" rx="24" fill="#0D223D"/>
+    <rect x="202" y="568" width="218" height="24" rx="12" fill="#52E3FF" fill-opacity="0.25"/>
+    <rect x="202" y="660" width="260" height="24" rx="12" fill="#FF4C96" fill-opacity="0.2"/>
+    <rect x="202" y="752" width="198" height="24" rx="12" fill="#7B61FF" fill-opacity="0.22"/>
+    <path d="M608 875C664 838 716 804 772 766C804 744 844 730 892 736" stroke="#52E3FF" stroke-width="5" stroke-dasharray="12 12"/>
+    <circle cx="602" cy="879" r="12" fill="#52E3FF"/>
+    <circle cx="894" cy="736" r="12" fill="#FF9F57"/>
+  </g>
+  <g>
+    <rect x="1044" y="528" width="392" height="120" rx="24" fill="#0A1A32"/>
+    <rect x="1044" y="674" width="392" height="120" rx="24" fill="#0A1A32"/>
+    <rect x="1044" y="820" width="392" height="120" rx="24" fill="#0A1A32"/>
+    <rect x="1088" y="564" width="176" height="18" rx="9" fill="#203252"/>
+    <rect x="1088" y="598" width="292" height="14" rx="7" fill="#173B4A"/>
+    <rect x="1088" y="710" width="176" height="18" rx="9" fill="#203252"/>
+    <rect x="1088" y="744" width="250" height="14" rx="7" fill="#4C2D5B"/>
+    <rect x="1088" y="856" width="176" height="18" rx="9" fill="#203252"/>
+    <rect x="1088" y="890" width="300" height="14" rx="7" fill="#2E3F6C"/>
+    <circle cx="1348" cy="588" r="28" fill="#52E3FF" fill-opacity="0.22"/>
+    <circle cx="1348" cy="734" r="28" fill="#FF4C96" fill-opacity="0.22"/>
+    <circle cx="1348" cy="880" r="28" fill="#7B61FF" fill-opacity="0.22"/>
+  </g>
+  <defs>
+    <radialGradient id="g1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1220 210) rotate(90) scale(220)">
+      <stop stop-color="#52E3FF"/>
+      <stop offset="1" stop-color="#52E3FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(270 950) rotate(90) scale(260)">
+      <stop stop-color="#7B61FF"/>
+      <stop offset="1" stop-color="#7B61FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>

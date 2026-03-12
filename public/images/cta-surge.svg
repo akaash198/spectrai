@@ -1,0 +1,32 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 1100" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="2200" y2="1100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#050A18"/>
+      <stop offset="1" stop-color="#0D1330"/>
+    </linearGradient>
+    <linearGradient id="wave1" x1="200" y1="260" x2="2000" y2="780" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00E5FF" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#7B61FF" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#FF2D7B" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="wave2" x1="200" y1="860" x2="2000" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00E5FF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#7B61FF" stop-opacity="0.3"/>
+    </linearGradient>
+    <radialGradient id="center" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1090 560) rotate(90) scale(280 580)">
+      <stop stop-color="#00E5FF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#00E5FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="2200" height="1100" fill="url(#bg)"/>
+  <rect width="2200" height="1100" fill="url(#center)"/>
+
+  <path d="M120 700C330 600 490 520 710 560C860 590 980 700 1130 710C1320 720 1490 560 1670 520C1840 480 2010 530 2140 610" stroke="url(#wave1)" stroke-width="4"/>
+  <path d="M120 460C330 350 510 340 700 400C920 470 1000 610 1210 640C1450 680 1620 520 1840 450C1950 420 2050 430 2140 470" stroke="url(#wave2)" stroke-width="3"/>
+
+  <g fill="#9FF8FF" opacity="0.9">
+    <circle cx="330" cy="620" r="6"/><circle cx="700" cy="560" r="7"/><circle cx="1120" cy="710" r="7"/><circle cx="1670" cy="520" r="6"/><circle cx="1980" cy="560" r="6"/>
+    <circle cx="330" cy="360" r="5"/><circle cx="710" cy="400" r="6"/><circle cx="1210" cy="640" r="6"/><circle cx="1840" cy="450" r="5"/>
+  </g>
+</svg>

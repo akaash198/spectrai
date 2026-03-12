@@ -1,25 +1,85 @@
-"use client";
 import SubPageShell from "@/components/SubPageShell";
-const C={cyan:"#00f0ff",purple:"#7b61ff",orange:"#ff8f3a",muted:"#a0a0c0",ghost:"#6a6a8e",border:"rgba(255,255,255,0.04)"};
-const F={d:"'Satoshi',system-ui,sans-serif",b:"'General Sans',system-ui,sans-serif",m:"'JetBrains Mono',monospace"};
-const studies=[
-  {co:"Global Energy Corp",ind:"Energy",color:C.orange,head:"34% maintenance cost reduction",sum:"ML across 47 offshore platforms, 8.2M sensor readings daily.",ms:[{l:"Savings",v:"$12.4M/yr"},{l:"Lead time",v:"14 days"},{l:"FP rate",v:"< 2.1%"}]},
-  {co:"Nordic Manufacturing",ind:"Manufacturing",color:C.cyan,head:"6 weeks concept to production",sum:"AutoML + feature store across 14 factories.",ms:[{l:"Time",v:"6 wks"},{l:"Yield",v:"+8.3%"},{l:"Defects",v:"99.2%"}]},
-  {co:"Pacific Financial",ind:"Finance",color:C.purple,head:"$2.1M fraud prevented Q1",sum:"GenAI caught patterns legacy systems missed.",ms:[{l:"Prevented",v:"$2.1M"},{l:"Accuracy",v:"96.7%"},{l:"Saved",v:"62%"}]},
+
+const studies = [
+  {
+    sector: "Energy",
+    company: "Global Energy Corp",
+    title: "34% maintenance cost reduction across offshore assets",
+    body: "Spectra unified sensor telemetry, work orders, engineering notes, and contractor schedules to prioritize interventions before failures occurred.",
+    metrics: [
+      { label: "Annual savings", value: "$12.4M" },
+      { label: "Assets connected", value: "47" },
+      { label: "Warning lead time", value: "14 days" },
+    ],
+  },
+  {
+    sector: "Manufacturing",
+    company: "Nordic Manufacturing Group",
+    title: "From fragmented pilots to a plant-wide operating model in 6 weeks",
+    body: "The operations team deployed shared feature pipelines, governed model rollout, and agent-assisted triage across fourteen factories without changing plant workflows.",
+    metrics: [
+      { label: "Factories", value: "14" },
+      { label: "Release speed", value: "26x" },
+      { label: "Throughput uplift", value: "+8.3%" },
+    ],
+  },
+  {
+    sector: "Financial services",
+    company: "Pacific Financial Holdings",
+    title: "$2.1M potential fraud exposure prevented in the first quarter",
+    body: "A grounded reasoning workflow assembled evidence, summarized case context, and routed only high-confidence events to analysts for review.",
+    metrics: [
+      { label: "Precision", value: "96.7%" },
+      { label: "Analyst time saved", value: "62%" },
+      { label: "Triage latency", value: "Real-time" },
+    ],
+  },
 ];
-export default function CaseStudiesPage(){return(<SubPageShell>
-  <section style={{padding:"0 clamp(24px,5vw,96px) 100px",maxWidth:1000,margin:"0 auto"}}>
-    <div style={{marginBottom:64}}>
-      <p style={{fontSize:11,fontWeight:600,letterSpacing:"0.2em",textTransform:"uppercase",color:C.cyan,marginBottom:16,fontFamily:F.d}}>Case Studies</p>
-      <h1 style={{fontSize:"clamp(36px,5vw,56px)",fontWeight:900,letterSpacing:"-0.04em",color:"#fff",fontFamily:F.d,marginBottom:20}}>Proven at scale</h1></div>
-    <div style={{display:"flex",flexDirection:"column",gap:20}}>
-      {studies.map((s,i)=>(<div key={i} style={{background:"rgba(8,8,26,0.55)",backdropFilter:"blur(24px)",borderRadius:24,padding:"clamp(28px,4vw,40px)",border:"1px solid "+C.border}}>
-        <div style={{display:"flex",flexWrap:"wrap",gap:32}}>
-          <div style={{flex:1,minWidth:280}}>
-            <div style={{display:"flex",gap:10,marginBottom:16}}>
-              <span style={{fontSize:10,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",padding:"4px 10px",borderRadius:6,color:s.color,background:s.color+"10",fontFamily:F.d}}>{s.ind}</span>
-              <span style={{fontSize:13,color:C.ghost,fontFamily:F.d}}>{s.co}</span></div>
-            <h2 style={{fontSize:"clamp(20px,2.5vw,26px)",fontWeight:700,color:"#fff",fontFamily:F.d,marginBottom:12}}>{s.head}</h2>
-            <p style={{fontSize:15,color:C.muted,fontFamily:F.b,lineHeight:1.6}}>{s.sum}</p></div>
-          <div style={{display:"flex",flexDirection:"column",gap:16}}>
-            {s.ms.map((m,j)=>(<div key={j} style={{textAlign:"right"}}><div style={{fontSize:24,fontWeight:900,color:s.color,fontFamily:F.d}}>{m.v}</div><div style={{fontSize:11,color:C.ghost}}>{m.l}</div></div>))}</div></div></div>))}</div></section></SubPageShell>)}
+
+export default function CaseStudiesPage() {
+  return (
+    <SubPageShell>
+      <section className="section-padding pb-24 md:pb-32">
+        <div className="section-shell">
+          <div className="max-w-[800px]">
+            <p className="section-eyebrow">Case studies</p>
+            <h1 className="section-title mt-4 max-w-[12ch]">Proof from production environments.</h1>
+            <p className="section-copy mt-5 max-w-[44rem]">
+              Each engagement starts with one operational problem, a short integration cycle, and a clear success metric the business already understands.
+            </p>
+          </div>
+
+          <div className="mt-12 space-y-5">
+            {studies.map((study) => (
+              <article key={study.company} className="glass-card rounded-[32px] p-7 md:p-8">
+                <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+                  <div className="max-w-[42rem]">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="rounded-full bg-cyan-electric/12 px-3 py-1 text-[11px] font-display font-bold uppercase tracking-[0.16em] text-cyan-electric">
+                        {study.sector}
+                      </span>
+                      <span className="text-[13px] text-slate-ghost">{study.company}</span>
+                    </div>
+                    <h2 className="mt-5 font-display text-[32px] font-black leading-[1.08] tracking-[-0.04em] text-white">
+                      {study.title}
+                    </h2>
+                    <p className="mt-4 text-[15px] leading-8 text-slate-mist">{study.body}</p>
+                  </div>
+
+                  <div className="grid gap-3 sm:grid-cols-3 lg:w-[380px] lg:grid-cols-1">
+                    {study.metrics.map((metric) => (
+                      <div key={metric.label} className="rounded-[22px] border border-white/[0.06] bg-white/[0.02] px-5 py-4">
+                        <div className="font-display text-[28px] font-black tracking-[-0.04em] text-gradient-cyan">{metric.value}</div>
+                        <div className="mt-1 text-[12px] uppercase tracking-[0.16em] text-slate-ghost">{metric.label}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </SubPageShell>
+  );
+}

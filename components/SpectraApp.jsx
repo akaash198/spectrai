@@ -4,8 +4,9 @@ import { useState, useEffect, useRef, useCallback } from "react";
 
 const C={bg:"#04040b",bgL:"#f8fafc",card:"rgba(8,8,26,0.55)",cardL:"rgba(255,255,255,0.96)",cyan:"#00f0ff",purple:"#7b61ff",magenta:"#ff2d7b",orange:"#ff8f3a",text:"#e2e2f0",textL:"#0f172a",muted:"#a0a0c0",mutedL:"#334155",ghost:"#6a6a8e",ghostL:"#475569",border:"rgba(255,255,255,0.04)",borderL:"rgba(15,23,42,0.14)"};
 const F={d:"var(--font-satoshi)",b:"var(--font-general)",m:"var(--font-jetbrains)"};
-const S={x:"clamp(20px,5vw,96px)",section:"clamp(64px,9vw,88px)"};
+const S={x:"clamp(16px,5vw,96px)",section:"clamp(64px,9vw,88px)"};
 const T={eyebrow:"clamp(11px,1vw,12px)",body:"clamp(15px,1.6vw,18px)",h1:"clamp(40px,8vw,80px)",h2:"clamp(28px,4.2vw,44px)",btn:"clamp(13px,1.3vw,15px)",small:"clamp(11px,1vw,12px)"};
+const IMG={hero:"/images/hero-neural.svg",platform:"/images/platform-constellation.svg",industries:"/images/industries-network.svg",cta:"/images/cta-surge.svg"};
 
 /* === THEME CONTEXT === */
 const ThemeCtx={dark:true};
@@ -157,12 +158,12 @@ function VoiceWaveform(){
         ctx.fillStyle=gradient;ctx.beginPath();ctx.roundRect(x+1,y,bw-2,h,2);ctx.fill()}
       phase+=speaking?0.15:0.03;raf=requestAnimationFrame(draw)};draw();
     return()=>cancelAnimationFrame(raf)},[speaking]);
-  return(<div style={{display:"flex",alignItems:"center",gap:16,padding:"12px 20px",borderRadius:16,background:"rgba(0,240,255,0.04)",border:`1px solid rgba(0,240,255,0.1)`,cursor:"pointer"}}
+  return(<div className="voice-wave" style={{display:"flex",alignItems:"center",gap:16,padding:"12px 20px",borderRadius:16,background:"rgba(0,240,255,0.04)",border:`1px solid rgba(0,240,255,0.1)`,cursor:"pointer"}}
     onMouseEnter={()=>setSpeaking(true)} onMouseLeave={()=>setSpeaking(false)} onClick={()=>setSpeaking(s=>!s)}>
     <div style={{width:32,height:32,borderRadius:10,background:`linear-gradient(135deg,${C.cyan},${C.purple})`,display:"flex",alignItems:"center",justifyContent:"center",
       fontSize:14,color:C.bg,flexShrink:0}}>{speaking?"||":">"}</div>
-    <canvas ref={canvasRef} style={{width:280,height:60}}/>
-    <span style={{fontSize:11,color:C.muted,fontFamily:F.m,whiteSpace:"nowrap"}}>{speaking?"Listening...":"Try voice"}</span>
+    <canvas className="voice-canvas" ref={canvasRef} style={{width:280,height:60}}/>
+    <span className="voice-label" style={{fontSize:11,color:C.muted,fontFamily:F.m,whiteSpace:"nowrap"}}>{speaking?"Listening...":"Try voice"}</span>
   </div>);
 }
 
@@ -172,7 +173,7 @@ function ThemeToggle({dark,toggle}){
   const handleToggle=()=>{const r=btnRef.current?.getBoundingClientRect();if(r){setOrigin({x:r.left+r.width/2,y:r.top+r.height/2})}
     setMorphing(true);setTimeout(()=>{toggle();setTimeout(()=>setMorphing(false),600)},50)};
   return(<>
-    <button ref={btnRef} onClick={handleToggle} aria-label={dark?"Switch to light theme":"Switch to dark theme"} style={{position:"fixed",top:86,right:24,zIndex:120,minWidth:82,height:38,padding:"0 14px",borderRadius:999,border:`1px solid ${dark?C.border:C.borderL}`,
+    <button className="theme-toggle-btn" ref={btnRef} onClick={handleToggle} aria-label={dark?"Switch to light theme":"Switch to dark theme"} style={{position:"fixed",top:86,right:24,zIndex:120,minWidth:82,height:38,padding:"0 14px",borderRadius:999,border:`1px solid ${dark?C.border:C.borderL}`,
       background:dark?"rgba(255,255,255,0.06)":"rgba(255,255,255,0.88)",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",
       fontSize:12,fontWeight:700,letterSpacing:"0.04em",fontFamily:F.d,transition:"all 0.3s",color:dark?C.text:C.textL,boxShadow:dark?"none":"0 8px 18px rgba(15,23,42,0.08)",backdropFilter:"blur(10px)"}} data-cursor="link">
       {dark?"LIGHT":"DARK"}
@@ -345,19 +346,20 @@ function Nav({dark}){const[sc,setSc]=useState(false);useEffect(()=>{const h=()=>
       <RippleButton className="nav-cta" href="#demo" primary>Get Started</RippleButton></div></nav>)}
 
 function Hero({dark}){const[v,setV]=useState(false);useEffect(()=>{setTimeout(()=>setV(true),2300)},[]);
-  return(<section id="hero" style={{position:"relative",minHeight:"100vh",display:"flex",alignItems:"center",padding:`clamp(88px,12vw,120px) ${S.x}`,overflow:"hidden",zIndex:1}}>
+  return(<section id="hero" className="hero-section" style={{position:"relative",minHeight:"100vh",display:"flex",alignItems:"center",padding:`clamp(88px,12vw,120px) ${S.x}`,overflow:"hidden",zIndex:1}}>
+    <div className="hero-photo-layer" aria-hidden style={{position:"absolute",inset:0,backgroundImage:`url('${IMG.hero}')`,backgroundPosition:"center",backgroundSize:"cover",backgroundRepeat:"no-repeat",opacity:dark?0.42:0.24,pointerEvents:"none"}}/>
     <div style={{position:"absolute",inset:0,backgroundImage:`linear-gradient(${C.cyan}08 1px,transparent 1px),linear-gradient(90deg,${C.cyan}08 1px,transparent 1px)`,backgroundSize:"60px 60px",pointerEvents:"none",opacity:0.3}}/>
-    <div style={{maxWidth:1300,margin:"0 auto",display:"flex",flexWrap:"wrap",alignItems:"center",width:"100%",gap:"clamp(40px,4vw,80px)"}}>
-      <div style={{flex:"1 1 500px",position:"relative",zIndex:10}}>
+    <div className="hero-inner" style={{maxWidth:1300,margin:"0 auto",display:"flex",flexWrap:"wrap",alignItems:"center",width:"100%",gap:"clamp(40px,4vw,80px)"}}>
+      <div className="hero-copy" style={{flex:"1 1 500px",position:"relative",zIndex:10}}>
         <div style={{opacity:v?1:0,transform:v?"translateY(0)":"translateY(30px)",transition:"all 0.8s cubic-bezier(0.16,1,0.3,1)"}}>
-          <div className="shimmer-border" style={{display:"inline-flex",alignItems:"center",gap:10,padding:"8px 22px",borderRadius:40,background:`${C.cyan}08`,marginBottom:36,fontSize:T.small,color:C.cyan,fontFamily:F.d,fontWeight:500}}>
+          <div className="hero-pill shimmer-border" style={{display:"inline-flex",alignItems:"center",gap:10,padding:"8px 22px",borderRadius:40,background:`${C.cyan}08`,marginBottom:36,fontSize:T.small,color:C.cyan,fontFamily:F.d,fontWeight:500}}>
             <span style={{width:8,height:8,borderRadius:"50%",background:C.cyan,animation:"pulse 2s infinite"}}/>Now Live - Spectra v3.0</div></div>
         <SplitReveal text="Intelligence that transforms enterprise" style={{fontSize:T.h1,fontWeight:900,lineHeight:0.98,letterSpacing:"-0.05em",color:dark?"#fff":C.textL,fontFamily:F.d,marginBottom:28}} delay={v?0:9999}/>
         <div style={{opacity:v?1:0,transition:"opacity 1s ease 1s"}}>
-          <p style={{fontSize:T.body,lineHeight:1.75,color:dark?C.muted:C.mutedL,fontFamily:F.b,marginBottom:28,maxWidth:560}}>Unifying agentic reasoning, generative models, predictive ML, and autonomous AI across every vertical.</p>
+          <p className="hero-desc" style={{fontSize:T.body,lineHeight:1.75,color:dark?C.muted:C.mutedL,fontFamily:F.b,marginBottom:28,maxWidth:560}}>Unifying agentic reasoning, generative models, predictive ML, and autonomous AI across every vertical.</p>
           <VoiceWaveform/>
-          <div style={{display:"flex",flexWrap:"wrap",gap:16,marginTop:28}}><RippleButton href="#demo" primary>Request Demo</RippleButton><RippleButton href="#platform">Explore Platform</RippleButton></div></div></div>
-      <div style={{flex:"1 1 400px",height:"clamp(350px,45vw,550px)",position:"relative"}}><Globe3D/></div></div>
+          <div className="hero-cta" style={{display:"flex",flexWrap:"wrap",gap:16,marginTop:28}}><RippleButton href="#demo" primary>Request Demo</RippleButton><RippleButton href="#platform">Explore Platform</RippleButton></div></div></div>
+      <div className="hero-orb" style={{flex:"1 1 400px",height:"clamp(350px,45vw,550px)",position:"relative"}}><Globe3D/></div></div>
     <div style={{position:"absolute",bottom:36,left:"50%",transform:"translateX(-50%)"}}><div style={{width:1,height:48,position:"relative",overflow:"hidden"}}><div style={{width:1,height:48,background:`linear-gradient(to bottom,${C.cyan},transparent)`,animation:"scrollLine 2s ease-in-out infinite"}}/></div></div>
   </section>)}
 
@@ -382,6 +384,7 @@ function ProductSuite({dark}){const{ref,inView}=useInView();const[ai,setAi]=useS
     {icon:"ML",tag:"ML",name:"Predictive ML",color:C.magenta,desc:"Production ML at scale.",feats:["AutoML","Real-time","Drift detect","Explainability"]},
     {icon:"AP",tag:"APPS",name:"AI Applications",color:C.orange,desc:"20+ apps, deploy in weeks.",feats:["Turnkey","Industry models","Low-code","API-first"]}];
   return(<section id="platform" ref={ref} style={{position:"relative",zIndex:1,padding:`${S.section} 0`,overflow:"hidden"}}>
+    <div className="platform-photo-layer" aria-hidden style={{position:"absolute",inset:0,backgroundImage:`url('${IMG.platform}')`,backgroundPosition:"center",backgroundSize:"cover",opacity:dark?0.18:0.12,pointerEvents:"none"}}/>
     <div style={{padding:`0 ${S.x}`,marginBottom:40}}><p style={{fontSize:T.eyebrow,fontWeight:600,letterSpacing:"0.2em",textTransform:"uppercase",color:C.cyan,marginBottom:16,fontFamily:F.d}}>Platform</p>
       <SplitReveal text="One platform. Every capability." style={{fontSize:T.h2,fontWeight:900,letterSpacing:"-0.035em",lineHeight:1.1,color:dark?"#fff":C.textL,fontFamily:F.d}}/></div>
     <div className="hide-scrollbar" style={{display:"flex",gap:16,overflowX:"auto",scrollSnapType:"x mandatory",padding:`0 ${S.x} 20px`}}>
@@ -410,6 +413,7 @@ function Industries({dark}){const{ref,inView}=useInView();const[hov,setHov]=useS
   const data=[{icon:"MFG",name:"Manufacturing",desc:"Maintenance, yield, twins",color:C.cyan},{icon:"ENE",name:"Energy",desc:"Grid, forecasting, ESG",color:C.orange},{icon:"FIN",name:"Finance",desc:"Fraud, AML, credit risk",color:C.purple},
     {icon:"DEF",name:"Defense",desc:"Decision advantage, logistics",color:C.magenta},{icon:"HLT",name:"Healthcare",desc:"Clinical support, discovery",color:"#00d4e6"},{icon:"TEL",name:"Telecom",desc:"Network, churn, 5G",color:"#ff5c9a"}];
   return(<section id="industries" ref={ref} style={{position:"relative",zIndex:1,padding:`${S.section} ${S.x}`}}>
+    <div className="industries-photo-layer" aria-hidden style={{position:"absolute",inset:0,backgroundImage:`url('${IMG.industries}')`,backgroundPosition:"center",backgroundSize:"cover",opacity:dark?0.16:0.1,pointerEvents:"none"}}/>
     <div style={{maxWidth:1200,margin:"0 auto"}}><div style={{textAlign:"center",marginBottom:48}}>
       <p style={{fontSize:T.eyebrow,fontWeight:600,letterSpacing:"0.2em",textTransform:"uppercase",color:C.cyan,marginBottom:16,fontFamily:F.d}}>Industries</p>
       <SplitReveal text="AI for every vertical" style={{fontSize:T.h2,fontWeight:900,letterSpacing:"-0.035em",lineHeight:1.1,color:dark?"#fff":C.textL,fontFamily:F.d}}/></div>
@@ -426,7 +430,7 @@ function Industries({dark}){const{ref,inView}=useInView();const[hov,setHov]=useS
 
 function CTA({dark}){const{ref,inView}=useInView();
   return(<section id="demo" ref={ref} style={{position:"relative",zIndex:1,padding:`${S.section} ${S.x}`}}>
-    <TiltCard glowColor={C.cyan} style={{maxWidth:860,margin:"0 auto",padding:"clamp(40px,5vw,72px) clamp(28px,4vw,56px)",borderRadius:28,background:dark?C.card:C.cardL,backdropFilter:"blur(24px)",border:`1px solid ${dark?C.border:C.borderL}`,textAlign:"center",
+    <TiltCard glowColor={C.cyan} style={{maxWidth:860,margin:"0 auto",padding:"clamp(40px,5vw,72px) clamp(28px,4vw,56px)",borderRadius:28,background:dark?C.card:C.cardL,backgroundImage:`linear-gradient(${dark?"rgba(4,4,11,0.72)":"rgba(255,255,255,0.86)"},${dark?"rgba(4,4,11,0.72)":"rgba(255,255,255,0.86)"}),url('${IMG.cta}')`,backgroundPosition:"center",backgroundSize:"cover",backdropFilter:"blur(24px)",border:`1px solid ${dark?C.border:C.borderL}`,textAlign:"center",
       opacity:inView?1:0,transform:inView?"scale(1)":"scale(0.96)",transition:"all 0.8s cubic-bezier(0.16,1,0.3,1)"}}>
       <SplitReveal text="Ready to transform your enterprise?" style={{fontSize:"clamp(26px,3.2vw,40px)",fontWeight:900,letterSpacing:"-0.035em",lineHeight:1.15,color:dark?"#fff":C.textL,fontFamily:F.d,marginBottom:16}}/>
       <p style={{fontSize:"clamp(14px,1.4vw,16px)",color:dark?C.muted:C.mutedL,fontFamily:F.b,maxWidth:440,margin:"0 auto 32px",lineHeight:1.6}}>Join 250+ enterprises deploying AI at scale.</p>

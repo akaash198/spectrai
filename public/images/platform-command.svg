@@ -1,0 +1,38 @@
+<svg width="1600" height="1100" viewBox="0 0 1600 1100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="1100" rx="40" fill="#071224"/>
+  <circle cx="1360" cy="170" r="200" fill="url(#g1)" fill-opacity="0.52"/>
+  <circle cx="250" cy="920" r="220" fill="url(#g2)" fill-opacity="0.45"/>
+  <rect x="70" y="70" width="1460" height="960" rx="32" fill="#09172E" stroke="rgba(255,255,255,0.08)"/>
+  <rect x="130" y="140" width="290" height="820" rx="26" fill="#0A1830"/>
+  <rect x="456" y="140" width="1010" height="160" rx="26" fill="#0B1A33"/>
+  <rect x="456" y="332" width="486" height="296" rx="26" fill="#0B1A33"/>
+  <rect x="980" y="332" width="486" height="296" rx="26" fill="#0B1A33"/>
+  <rect x="456" y="664" width="1010" height="296" rx="26" fill="#0B1A33"/>
+  <rect x="164" y="190" width="222" height="54" rx="18" fill="#10223F"/>
+  <rect x="164" y="266" width="222" height="54" rx="18" fill="#10223F"/>
+  <rect x="164" y="342" width="222" height="54" rx="18" fill="#10223F"/>
+  <rect x="164" y="418" width="222" height="54" rx="18" fill="#10223F"/>
+  <rect x="164" y="560" width="222" height="180" rx="24" fill="#0F2240"/>
+  <rect x="164" y="774" width="222" height="124" rx="24" fill="#0F2240"/>
+  <path d="M524 484C602 392 718 378 776 438C844 506 878 548 932 548" stroke="#52E3FF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M1048 560C1100 512 1144 462 1192 430C1240 398 1310 388 1388 430" stroke="#FF4C96" stroke-width="8" stroke-linecap="round"/>
+  <path d="M528 842C640 760 754 730 846 746C936 762 1036 814 1138 836C1222 856 1298 844 1396 784" stroke="#7B61FF" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 14"/>
+  <g>
+    <circle cx="524" cy="484" r="12" fill="#52E3FF"/>
+    <circle cx="768" cy="430" r="12" fill="#52E3FF"/>
+    <circle cx="930" cy="548" r="12" fill="#52E3FF"/>
+    <circle cx="1048" cy="560" r="12" fill="#FF4C96"/>
+    <circle cx="1388" cy="430" r="12" fill="#FF4C96"/>
+    <circle cx="1138" cy="836" r="12" fill="#7B61FF"/>
+  </g>
+  <defs>
+    <radialGradient id="g1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1360 170) rotate(90) scale(200)">
+      <stop stop-color="#52E3FF"/>
+      <stop offset="1" stop-color="#52E3FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(250 920) rotate(90) scale(220)">
+      <stop stop-color="#7B61FF"/>
+      <stop offset="1" stop-color="#7B61FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>

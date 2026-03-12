@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { Github, Linkedin, Twitter } from "lucide-react";
 
@@ -7,119 +5,101 @@ const columns = [
   {
     title: "Platform",
     links: [
-      { label: "Agentic AI", href: "#" },
-      { label: "Generative AI", href: "#" },
-      { label: "Predictive ML", href: "#" },
-      { label: "AI Applications", href: "#" },
-      { label: "Pricing", href: "/pricing" },
-    ],
-  },
-  {
-    title: "Solutions",
-    links: [
-      { label: "Supply Chain", href: "#" },
-      { label: "Energy Management", href: "#" },
-      { label: "Fraud Detection", href: "#" },
-      { label: "Predictive Maintenance", href: "#" },
-      { label: "Customer Intelligence", href: "#" },
+      { label: "Agentic orchestration", href: "/#platform" },
+      { label: "Grounded generation", href: "/#platform" },
+      { label: "Predictive operations", href: "/#platform" },
+      { label: "Vertical solutions", href: "/#platform" },
     ],
   },
   {
     title: "Resources",
     links: [
       { label: "Documentation", href: "/docs" },
-      { label: "API Reference", href: "/docs" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "Case studies", href: "/case-studies" },
       { label: "Blog", href: "/blog" },
-      { label: "Case Studies", href: "/case-studies" },
-      { label: "Research Papers", href: "#" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About", href: "#" },
-      { label: "Careers", href: "#" },
-      { label: "Press", href: "#" },
-      { label: "Contact", href: "#" },
-      { label: "Trust Center", href: "#" },
+      { label: "About", href: "/" },
+      { label: "Contact", href: "mailto:hello@spectra.ai" },
+      { label: "Trust center", href: "/docs" },
+      { label: "Security", href: "/docs" },
     ],
   },
 ];
 
+const socialLinks = [
+  { label: "Twitter", href: "https://twitter.com", icon: Twitter },
+  { label: "LinkedIn", href: "https://linkedin.com", icon: Linkedin },
+  { label: "GitHub", href: "https://github.com", icon: Github },
+];
+
 export default function Footer() {
   return (
-    <footer className="relative z-10 border-t border-white/[0.04] section-padding pt-16 pb-10">
-      <div className="max-w-[1200px] mx-auto">
-        <div className="flex flex-col lg:flex-row gap-14 lg:gap-20 mb-14">
-          {/* Brand */}
-          <div className="lg:max-w-[260px]">
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-electric to-[#7b61ff] flex items-center justify-center">
-                <span className="text-obsidian-950 font-display font-black text-sm">
-                  S
-                </span>
+    <footer className="section-padding relative z-10 border-t border-white/[0.06] py-14 md:py-16">
+      <div className="section-shell grid gap-12 lg:grid-cols-[minmax(260px,0.9fr)_minmax(0,1.1fr)]">
+        <div>
+          <Link href="/" className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-electric via-[#7b61ff] to-magenta-hot shadow-[0_12px_32px_rgba(82,227,255,0.16)]">
+              <span className="font-display text-lg font-black leading-none text-[#041018]">S</span>
+            </div>
+            <div>
+              <div className="font-display text-[13px] font-semibold uppercase tracking-[0.24em] text-white/40">
+                Spectra
               </div>
-              <span className="font-display font-bold text-lg text-white tracking-tight">
-                SPECTRA
-                <span className="text-cyan-electric ml-1">AI</span>
-              </span>
+              <div className="font-display text-[22px] font-black tracking-[-0.05em] text-white">
+                AI
+              </div>
             </div>
-            <p className="text-[14px] text-slate-ghost leading-relaxed mb-6">
-              Enterprise AI that sees the full spectrum — from prediction to
-              autonomous action.
-            </p>
-            <div className="flex gap-3">
-              {[Twitter, Linkedin, Github].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="w-9 h-9 rounded-xl border border-white/[0.06] flex items-center justify-center text-slate-ghost hover:text-cyan-electric hover:border-cyan-electric/20 transition-all"
-                >
-                  <Icon size={15} />
-                </a>
-              ))}
-            </div>
-          </div>
+          </Link>
 
-          {/* Columns */}
-          <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-8">
-            {columns.map((col) => (
-              <div key={col.title}>
-                <p className="text-[11px] font-display font-bold tracking-[0.12em] uppercase text-white/60 mb-4">
-                  {col.title}
-                </p>
-                <div className="space-y-2.5">
-                  {col.links.map((link) => (
-                    <Link
-                      key={link.label}
-                      href={link.href}
-                      className="block text-[13px] text-slate-ghost hover:text-white transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
+          <p className="mt-5 max-w-[24rem] text-[14px] leading-7 text-slate-mist">
+            Spectra helps enterprise teams connect data, reasoning, and action through governed AI systems built for production.
+          </p>
+
+          <div className="mt-6 flex gap-3">
+            {socialLinks.map(({ label, href, icon: Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.03] text-slate-mist transition-colors hover:text-white"
+                aria-label={label}
+              >
+                <Icon size={16} />
+              </a>
             ))}
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between pt-8 border-t border-white/[0.04] gap-4">
-          <p className="text-[12px] text-slate-ghost/60">
-            © 2026 Spectra AI, Inc. All rights reserved.
-          </p>
-          <div className="flex gap-6">
-            {["Privacy", "Terms", "Security", "Status"].map((l) => (
-              <Link
-                key={l}
-                href="#"
-                className="text-[12px] text-slate-ghost/60 hover:text-slate-mist transition-colors"
-              >
-                {l}
-              </Link>
-            ))}
-          </div>
+        <div className="grid gap-8 sm:grid-cols-3">
+          {columns.map((column) => (
+            <div key={column.title}>
+              <div className="text-[11px] font-display font-bold uppercase tracking-[0.22em] text-white/40">
+                {column.title}
+              </div>
+              <div className="mt-4 space-y-3">
+                {column.links.map((link) => (
+                  <Link key={link.label} href={link.href} className="block text-[14px] text-slate-mist transition-colors hover:text-white">
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="section-shell mt-10 flex flex-col gap-4 border-t border-white/[0.06] pt-6 text-[12px] text-slate-ghost sm:flex-row sm:items-center sm:justify-between">
+        <p>Copyright 2026 Spectra AI. All rights reserved.</p>
+        <div className="flex gap-5">
+          <Link href="/docs" className="transition-colors hover:text-white">Security</Link>
+          <Link href="/docs" className="transition-colors hover:text-white">Privacy</Link>
+          <Link href="/docs" className="transition-colors hover:text-white">Terms</Link>
         </div>
       </div>
     </footer>

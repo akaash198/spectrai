@@ -1,4 +1,5 @@
-import SpectraApp from "@/components/SpectraApp";
-export default function Home() {
-  return <SpectraApp />;
+import HomePage from "@/components/HomePage";
+
+export default function Page() {
+  return <HomePage />;
 }
